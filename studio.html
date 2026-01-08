@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 for main area */
+            color: #e2e8f0;
+        }
+
+        /* UI Utilities */
+        .checkered-bg {
+            background-image: 
+                linear-gradient(45deg, #1e293b 25%, transparent 25%), 
+                linear-gradient(-45deg, #1e293b 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #1e293b 75%), 
+                linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        /* Updated Active State for Black Sidebar */
+        .nav-btn.active {
+            background-color: #18181b; /* Zinc 900 */
+            border-right: 3px solid #ffffff; /* White accent for Adidas vibe */
+            color: #fff;
+        }
+        
+        /* Platform Fonts */
+        .font-facebook { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        .font-instagram { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        .font-linkedin { font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans", Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif; }
+        .font-twitter { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+        /* Table Inputs */
+        .table-input {
+            background: transparent;
+            color: white;
+            width: 100%;
+            text-align: right;
+            border: 1px solid transparent;
+            padding: 4px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .table-input:hover { border-color: #334155; }
+        .table-input:focus { background: #1e293b; border-color: #6366f1; outline: none; }
+        .read-only-cell { color: #94a3b8; font-family: monospace; text-align: right; padding: 4px; font-size: 12px; }
+
+        /* Editable Strategy Table */
+        [contenteditable]:focus {
+            outline: 2px solid #6366f1;
+            background-color: #1e293b;
+            border-radius: 2px;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+</head>
+<body class="h-screen flex overflow-hidden">
+
+    <!-- 1. MAIN NAVIGATION SIDEBAR - BLACK & ADIDAS BRANDED -->
+    <nav class="w-20 lg:w-64 bg-black border-r border-zinc-800 flex flex-col shrink-0 z-50">
+        
+        <!-- Header with Performance Logo -->
+        <div class="p-6 flex flex-col items-center justify-center border-b border-zinc-900 h-40 gap-4">
+            <!-- UPDATED: Using local image from 'studio' folder -->
+            <img src="studio\performance.jpg" class="w-16 h-16 object-contain" alt="Performance Logo">
+            <span class="text-white font-bold tracking-widest text-sm uppercase hidden lg:block">adidas</span>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="flex-1 py-6 space-y-2 overflow-y-auto">
+            <button onclick="switchTab('resizer')" class="nav-btn w-full px-6 py-4 flex items-center gap-3 text-zinc-500 hover:text-white hover:bg-zinc-900 transition-all active">
+                <i data-lucide="scaling" class="w-5 h-5"></i>
+                <span class="hidden lg:block font-medium text-sm">Resizer</span>
+            </button>
+            <button onclick="switchTab('mockup')" class="nav-btn w-full px-6 py-4 flex items-center gap-3 text-zinc-500 hover:text-white hover:bg-zinc-900 transition-all">
+                <i data-lucide="layout-template" class="w-5 h-5"></i>
+                <span class="hidden lg:block font-medium text-sm">Ad Mockup</span>
+            </button>
+            <button onclick="switchTab('compressor')" class="nav-btn w-full px-6 py-4 flex items-center gap-3 text-zinc-500 hover:text-white hover:bg-zinc-900 transition-all">
+                <i data-lucide="shrink" class="w-5 h-5"></i>
+                <span class="hidden lg:block font-medium text-sm">Compressor</span>
+            </button>
+            <button onclick="switchTab('safezones')" class="nav-btn w-full px-6 py-4 flex items-center gap-3 text-zinc-500 hover:text-white hover:bg-zinc-900 transition-all">
+                <i data-lucide="smartphone" class="w-5 h-5"></i>
+                <span class="hidden lg:block font-medium text-sm">Safe Zones</span>
+            </button>
+            <button onclick="switchTab('adcopy')" class="nav-btn w-full px-6 py-4 flex items-center gap-3 text-zinc-500 hover:text-white hover:bg-zinc-900 transition-all">
+                <i data-lucide="align-left" class="w-5 h-5"></i>
+                <span class="hidden lg:block font-medium text-sm">Ad Copy</span>
+            </button>
+            <button onclick="switchTab('mediaplan')" class="nav-btn w-full px-6 py-4 flex items-center gap-3 text-zinc-500 hover:text-white hover:bg-zinc-900 transition-all">
+                <i data-lucide="calculator" class="w-5 h-5"></i>
+                <span class="hidden lg:block font-medium text-sm">Media Planner</span>
+            </button>
+        </div>
+
+        <!-- Footer with Trefoil Logo -->
+        <div class="p-6 border-t border-zinc-900 flex flex-col items-center gap-3">
+             <!-- UPDATED: Using local image from 'studio' folder -->
+             <img src="studio/trefoil.jpg" class="w-10 h-10 object-contain hover:opacity-80 transition-opacity cursor-pointer" alt="Trefoil Logo">
+            <p class="text-[10px] text-zinc-700 text-center uppercase tracking-widest hidden lg:block">Internal Tools</p>
+        </div>
+    </nav>
+
+    <!-- 2. CONTENT AREA -->
+    <main class="flex-1 relative overflow-hidden bg-slate-900">
+        
+        <!-- TOOL: RESIZER -->
+        <section id="view-resizer" class="tool-view h-full flex flex-col lg:flex-row">
+            <!-- Resizer Controls -->
+            <div class="w-full lg:w-80 bg-slate-900 border-r border-slate-800 flex flex-col p-6 overflow-y-auto shrink-0">
+                <h2 class="text-lg font-semibold text-white mb-6">Image Resizer</h2>
+                
+                <div class="space-y-6">
+                    <!-- Upload -->
+                    <div id="resizerDropZone" class="border-2 border-dashed border-slate-700 rounded-lg p-6 text-center hover:border-indigo-500 hover:bg-slate-800/50 cursor-pointer transition-all">
+                        <input type="file" id="resizerInput" accept="image/*" class="hidden">
+                        <i data-lucide="upload" class="w-6 h-6 mx-auto mb-2 text-slate-500"></i>
+                        <span class="text-xs text-slate-400">Upload Image</span>
+                    </div>
+
+                    <!-- Dims -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-xs text-slate-500 font-bold mb-1 block">WIDTH</label>
+                            <input type="number" id="resizerW" value="1080" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-500 font-bold mb-1 block">HEIGHT</label>
+                            <input type="number" id="resizerH" value="1080" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm text-white">
+                        </div>
+                    </div>
+
+                    <!-- Mode -->
+                    <div>
+                        <label class="text-xs text-slate-500 font-bold mb-2 block">FIT MODE</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="setResizerMode('fit')" id="btn-fit" class="p-2 rounded bg-indigo-600 text-white text-xs font-medium border border-indigo-500">Fit (Contain)</button>
+                            <button onclick="setResizerMode('cover')" id="btn-cover" class="p-2 rounded bg-slate-800 text-slate-400 text-xs font-medium border border-slate-700">Fill (Cover)</button>
+                        </div>
+                    </div>
+
+                    <!-- Color -->
+                    <div id="resizerColorControl">
+                        <label class="text-xs text-slate-500 font-bold mb-2 block">BACKGROUND</label>
+                        <div class="flex gap-2">
+                            <input type="color" id="resizerBg" value="#ffffff" class="h-8 w-12 bg-transparent border-0 p-0 cursor-pointer">
+                            <input type="text" id="resizerBgHex" value="#ffffff" class="flex-1 bg-slate-800 border border-slate-700 rounded px-2 text-xs text-slate-400">
+                        </div>
+                    </div>
+
+                    <button onclick="downloadResized()" id="btn-download-resized" disabled class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded font-medium shadow-lg shadow-indigo-900/20 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i> Download
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resizer Canvas -->
+            <div class="flex-1 bg-slate-950 checkered-bg flex items-center justify-center p-8 overflow-hidden relative">
+                <canvas id="resizerCanvas" class="shadow-2xl max-w-full max-h-full object-contain hidden"></canvas>
+                <div id="resizerEmpty" class="text-slate-600 flex flex-col items-center">
+                    <i data-lucide="image" class="w-12 h-12 mb-3 opacity-20"></i>
+                    <p class="text-sm">Select an image to resize</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TOOL: AD MOCKUP -->
+        <section id="view-mockup" class="tool-view hidden h-full flex flex-col lg:flex-row">
+            <!-- Mockup Controls -->
+            <div class="w-full lg:w-[350px] bg-slate-900 border-r border-slate-800 flex flex-col h-full overflow-y-auto shrink-0">
+                <div class="p-6 border-b border-slate-800">
+                    <h2 class="text-lg font-semibold text-white">Ad Mockup</h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <!-- Platforms -->
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="setPlatform('facebook')" id="plat-facebook" class="p-2 rounded bg-slate-800 border border-indigo-500 ring-1 ring-indigo-500 text-blue-400"><i data-lucide="facebook" class="mx-auto w-5 h-5"></i></button>
+                        <button onclick="setPlatform('instagram')" id="plat-instagram" class="p-2 rounded bg-slate-800 border border-slate-700 text-pink-500"><i data-lucide="instagram" class="mx-auto w-5 h-5"></i></button>
+                        <button onclick="setPlatform('linkedin')" id="plat-linkedin" class="p-2 rounded bg-slate-800 border border-slate-700 text-blue-600"><i data-lucide="linkedin" class="mx-auto w-5 h-5"></i></button>
+                        <button onclick="setPlatform('twitter')" id="plat-twitter" class="p-2 rounded bg-slate-800 border border-slate-700 text-white"><i data-lucide="twitter" class="mx-auto w-5 h-5"></i></button>
+                    </div>
+
+                    <!-- Inputs -->
+                    <div class="space-y-4">
+                        <input type="text" id="mockBrand" placeholder="Brand Name" class="w-full bg-slate-800 border-slate-700 rounded px-3 py-2 text-sm text-white" value="Acme Co.">
+                        <textarea id="mockPrimary" rows="3" placeholder="Primary Text" class="w-full bg-slate-800 border-slate-700 rounded px-3 py-2 text-sm text-white">Boost your productivity with our new AI tools.</textarea>
+                        <input type="text" id="mockHeadline" placeholder="Headline" class="w-full bg-slate-800 border-slate-700 rounded px-3 py-2 text-sm text-white" value="Stop wasting time.">
+                        
+                        <!-- Image Uploads -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="block p-3 border border-dashed border-slate-700 rounded hover:bg-slate-800 cursor-pointer text-center">
+                                <span class="text-xs text-slate-400 block">Ad Image</span>
+                                <input type="file" id="mockAdImg" class="hidden" accept="image/*">
+                                <i data-lucide="image-plus" class="w-4 h-4 mx-auto mt-1 text-slate-500"></i>
+                            </label>
+                            <label class="block p-3 border border-dashed border-slate-700 rounded hover:bg-slate-800 cursor-pointer text-center">
+                                <span class="text-xs text-slate-400 block">Logo</span>
+                                <input type="file" id="mockLogoImg" class="hidden" accept="image/*">
+                                <i data-lucide="user-circle" class="w-4 h-4 mx-auto mt-1 text-slate-500"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mockup Preview -->
+            <div class="flex-1 bg-slate-950 checkered-bg flex items-center justify-center p-8 overflow-hidden relative">
+                 <div class="absolute top-4 right-4 z-10">
+                    <button onclick="downloadMockup()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded text-sm font-medium flex items-center gap-2 shadow-lg">
+                        <i data-lucide="download" class="w-4 h-4"></i> Export PNG
+                    </button>
+                </div>
+
+                <div id="mockup-container" class="transform scale-90 md:scale-100 transition-transform">
+                    <!-- Dynamic Content Injected Here via JS -->
+                    <!-- Default State: Facebook -->
+                    <div id="preview-card" class="w-[400px] bg-white rounded-lg shadow-2xl overflow-hidden font-facebook text-black">
+                        <!-- Header -->
+                        <div class="p-3 flex items-start gap-2">
+                            <img id="view-logo" src="https://via.placeholder.com/40" class="w-10 h-10 rounded-full border border-gray-200 object-cover">
+                            <div class="flex-1">
+                                <div id="view-brand" class="font-bold text-[15px] leading-tight">Acme Co.</div>
+                                <div class="text-[13px] text-gray-500">Sponsored · <i data-lucide="globe" class="inline w-3 h-3"></i></div>
+                            </div>
+                        </div>
+                        <!-- Text -->
+                        <div id="view-primary" class="px-3 pb-3 text-[15px] text-gray-900 whitespace-pre-wrap">Boost your productivity with our new AI tools.</div>
+                        <!-- Image -->
+                        <div class="bg-gray-100 min-h-[200px] flex items-center justify-center overflow-hidden">
+                             <img id="view-ad-image" src="https://via.placeholder.com/600x400?text=Upload+Image" class="w-full h-auto object-cover">
+                        </div>
+                        <!-- CTA -->
+                        <div id="view-footer" class="bg-[#f0f2f5] p-3 flex items-center justify-between border-t border-gray-200">
+                            <div class="overflow-hidden pr-2">
+                                <div class="text-[12px] text-gray-500 uppercase">ACME.COM</div>
+                                <div id="view-headline" class="font-bold text-[16px] leading-tight truncate">Stop wasting time.</div>
+                            </div>
+                            <div class="bg-[#d1d5db] px-4 py-1.5 rounded text-[15px] font-semibold">Learn More</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TOOL: COMPRESSOR -->
+        <section id="view-compressor" class="tool-view hidden h-full flex flex-col lg:flex-row">
+            
+            <div class="w-full lg:w-96 bg-slate-900 border-r border-slate-800 flex flex-col p-6 overflow-y-auto shrink-0">
+                <h2 class="text-lg font-semibold text-white mb-2">Image Compressor</h2>
+                <p class="text-xs text-slate-500 mb-6">Shrink file size locally. No servers.</p>
+
+                <div class="space-y-8">
+                     <!-- Upload -->
+                     <div id="compDropZone" class="border-2 border-dashed border-slate-700 rounded-lg p-8 text-center hover:border-indigo-500 hover:bg-slate-800/50 cursor-pointer transition-all group">
+                        <input type="file" id="compInput" accept="image/jpeg, image/png, image/webp" class="hidden">
+                        <div class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-indigo-500/20 transition-colors">
+                             <i data-lucide="weight" class="w-6 h-6 text-indigo-400"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-300">Drop Heavy Image</span>
+                        <p class="text-xs text-slate-500 mt-1">JPG, PNG, WEBP</p>
+                    </div>
+
+                    <!-- Controls (Hidden until upload) -->
+                    <div id="compControls" class="space-y-6 opacity-50 pointer-events-none transition-opacity">
+                        
+                        <!-- Slider -->
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <label class="text-xs font-bold text-slate-500">QUALITY</label>
+                                <span id="qualityVal" class="text-xs font-mono text-indigo-400">80%</span>
+                            </div>
+                            <input type="range" id="qualityRange" min="1" max="100" value="80" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                            <div class="flex justify-between text-[10px] text-slate-600">
+                                <span>Low Quality</span>
+                                <span>High Quality</span>
+                            </div>
+                        </div>
+
+                        <!-- Stats Card -->
+                        <div class="bg-slate-800/50 rounded-lg p-4 border border-slate-800">
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <div class="text-[10px] text-slate-500 uppercase">Original</div>
+                                    <div id="origSize" class="text-sm font-mono text-slate-300">-</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] text-slate-500 uppercase">Compressed</div>
+                                    <div id="newSize" class="text-lg font-bold font-mono text-indigo-400">-</div>
+                                </div>
+                            </div>
+                            <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                <div id="savingsBar" class="bg-indigo-500 h-full w-0 transition-all duration-500"></div>
+                            </div>
+                            <div id="savingsText" class="text-center text-xs text-indigo-300 mt-2">0% saved</div>
+                        </div>
+
+                        <button onclick="downloadCompressed()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded font-medium shadow-lg shadow-indigo-900/20 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i> Save Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compressor Preview (Compare) -->
+             <div class="flex-1 bg-slate-950 checkered-bg flex items-center justify-center p-8 overflow-hidden">
+                <div class="relative max-w-full max-h-full">
+                    <img id="compPreview" class="max-w-full max-h-[80vh] object-contain shadow-2xl rounded opacity-0 transition-opacity duration-300">
+                    <div id="compLoading" class="hidden absolute inset-0 bg-slate-900/80 flex items-center justify-center">
+                        <i data-lucide="loader-2" class="w-8 h-8 animate-spin text-indigo-500"></i>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <!-- TOOL: SAFE ZONES -->
+        <section id="view-safezones" class="tool-view hidden h-full flex flex-col lg:flex-row">
+            <!-- Controls -->
+            <div class="w-full lg:w-80 bg-slate-900 border-r border-slate-800 flex flex-col p-6 overflow-y-auto shrink-0">
+                <h2 class="text-lg font-semibold text-white mb-2">Safe Zones</h2>
+                <p class="text-xs text-slate-500 mb-6">Check vertical videos for UI obstruction.</p>
+
+                <!-- Platform Toggle -->
+                <div class="space-y-4">
+                     <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setSafeZone('tiktok')" id="btn-sz-tiktok" class="p-2 rounded bg-indigo-600 text-white text-xs font-medium border border-indigo-500">TikTok</button>
+                        <button onclick="setSafeZone('reels')" id="btn-sz-reels" class="p-2 rounded bg-slate-800 text-slate-400 text-xs font-medium border border-slate-700">Reels</button>
+                        <button onclick="setSafeZone('shorts')" id="btn-sz-shorts" class="p-2 rounded bg-slate-800 text-slate-400 text-xs font-medium border border-slate-700">Shorts</button>
+                    </div>
+
+                    <!-- Upload -->
+                    <div id="szDropZone" class="border-2 border-dashed border-slate-700 rounded-lg p-6 text-center hover:border-indigo-500 hover:bg-slate-800/50 cursor-pointer transition-all">
+                        <input type="file" id="szInput" accept="image/*,video/*" class="hidden">
+                        <i data-lucide="upload-cloud" class="w-6 h-6 mx-auto mb-2 text-slate-500"></i>
+                        <span class="text-xs text-slate-400">Upload 9:16 Content</span>
+                    </div>
+
+                    <div class="text-[10px] text-slate-500 p-3 bg-slate-800/50 rounded border border-slate-800">
+                        <p class="font-semibold text-slate-300 mb-1">Key Danger Zones:</p>
+                        <ul class="list-disc pl-3 space-y-1">
+                            <li>Bottom 20%: Captions & scrubbing bar</li>
+                            <li>Right side: Engagement buttons</li>
+                            <li>Top: Notch & Search UI</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualizer -->
+            <div class="flex-1 bg-slate-950 checkered-bg flex items-center justify-center p-8 overflow-hidden relative">
+                 <div class="relative w-[320px] h-[568px] bg-black rounded-3xl shadow-2xl border-4 border-slate-800 overflow-hidden shrink-0">
+                    <!-- User Content -->
+                    <img id="szPreview" class="w-full h-full object-cover hidden">
+                    <div id="szPlaceholder" class="w-full h-full flex flex-col items-center justify-center text-slate-600">
+                         <i data-lucide="smartphone" class="w-10 h-10 mb-2 opacity-30"></i>
+                         <span class="text-xs">No media loaded</span>
+                    </div>
+
+                    <!-- OVERLAY: TikTok -->
+                    <div id="overlay-tiktok" class="absolute inset-0 pointer-events-none hidden">
+                         <!-- Right Actions -->
+                         <div class="absolute right-2 bottom-32 flex flex-col gap-4 items-center">
+                              <div class="w-10 h-10 rounded-full bg-red-500/40 border border-red-500/60 flex items-center justify-center"><i data-lucide="user" class="w-5 h-5 text-white"></i></div>
+                              <div class="w-9 h-9 flex flex-col items-center gap-1">
+                                  <i data-lucide="heart" class="w-7 h-7 text-white/80 drop-shadow-md"></i>
+                                  <span class="text-[8px] text-white font-bold">Like</span>
+                              </div>
+                              <div class="w-9 h-9 flex flex-col items-center gap-1">
+                                  <i data-lucide="message-circle" class="w-7 h-7 text-white/80 drop-shadow-md"></i>
+                                  <span class="text-[8px] text-white font-bold">Comment</span>
+                              </div>
+                              <div class="w-9 h-9 flex flex-col items-center gap-1">
+                                  <i data-lucide="bookmark" class="w-7 h-7 text-white/80 drop-shadow-md"></i>
+                                  <span class="text-[8px] text-white font-bold">Save</span>
+                              </div>
+                              <div class="w-9 h-9 flex flex-col items-center gap-1">
+                                  <i data-lucide="share-2" class="w-7 h-7 text-white/80 drop-shadow-md"></i>
+                                  <span class="text-[8px] text-white font-bold">Share</span>
+                              </div>
+                         </div>
+                         <!-- Bottom Caption Area -->
+                         <div class="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-red-500/30 to-transparent border-t border-red-500/20 flex flex-col justify-end p-4">
+                             <div class="text-red-300 text-[10px] font-bold uppercase tracking-wider mb-8">Danger Zone: Caption</div>
+                         </div>
+                         <!-- Top Search -->
+                         <div class="absolute top-0 right-0 left-0 h-14 bg-red-500/20 flex items-end p-2 justify-center">
+                              <span class="text-red-300 text-[9px] font-bold">Search UI</span>
+                         </div>
+                    </div>
+
+                    <!-- OVERLAY: Reels -->
+                    <div id="overlay-reels" class="absolute inset-0 pointer-events-none hidden">
+                        <!-- Right Actions -->
+                        <div class="absolute right-2 bottom-20 flex flex-col gap-5 items-center">
+                             <i data-lucide="heart" class="w-6 h-6 text-white/80 drop-shadow-md"></i>
+                             <div class="flex flex-col items-center"><i data-lucide="message-circle" class="w-6 h-6 text-white/80 drop-shadow-md"></i><span class="text-[9px] text-white">12k</span></div>
+                             <i data-lucide="send" class="w-6 h-6 text-white/80 drop-shadow-md"></i>
+                             <i data-lucide="more-horizontal" class="w-6 h-6 text-white/80 drop-shadow-md"></i>
+                             <div class="w-6 h-6 border-2 border-white rounded bg-slate-500"></div>
+                        </div>
+                        <!-- Bottom Area -->
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-red-500/20 border-t border-red-500/30 p-3 flex items-end">
+                            <span class="text-red-300 text-[10px] font-bold">Caption & User</span>
+                        </div>
+                   </div>
+
+                   <!-- OVERLAY: Shorts -->
+                   <div id="overlay-shorts" class="absolute inset-0 pointer-events-none hidden">
+                        <!-- Right Actions -->
+                        <div class="absolute right-2 bottom-28 flex flex-col gap-6 items-center">
+                             <div class="flex flex-col items-center"><i data-lucide="thumbs-up" class="w-6 h-6 text-white/80 drop-shadow-md"></i><span class="text-[9px] text-white">Like</span></div>
+                             <div class="flex flex-col items-center"><i data-lucide="thumbs-down" class="w-6 h-6 text-white/80 drop-shadow-md"></i><span class="text-[9px] text-white">Dislike</span></div>
+                             <div class="flex flex-col items-center"><i data-lucide="message-square" class="w-6 h-6 text-white/80 drop-shadow-md"></i><span class="text-[9px] text-white">123</span></div>
+                             <div class="flex flex-col items-center"><i data-lucide="share" class="w-6 h-6 text-white/80 drop-shadow-md"></i><span class="text-[9px] text-white">Share</span></div>
+                             <div class="flex flex-col items-center"><i data-lucide="repeat" class="w-6 h-6 text-white/80 drop-shadow-md"></i><span class="text-[9px] text-white">Remix</span></div>
+                             <div class="w-8 h-8 rounded bg-slate-500"></div>
+                        </div>
+                        <!-- Bottom -->
+                        <div class="absolute bottom-0 left-0 right-0 h-16 bg-red-500/20 border-t border-red-500/30 p-2 flex items-center justify-center">
+                             <span class="text-red-300 text-[10px] font-bold">Title & Channel</span>
+                        </div>
+                   </div>
+
+                 </div>
+            </div>
+        </section>
+
+        <!-- TOOL: AD COPY DRAFTER -->
+        <section id="view-adcopy" class="tool-view hidden h-full flex flex-col lg:flex-row">
+            <div class="flex-1 bg-slate-900 border-r border-slate-800 p-6 flex flex-col">
+                <h2 class="text-lg font-semibold text-white mb-2">Ad Copy Drafter</h2>
+                <p class="text-xs text-slate-500 mb-6">Draft text and check character limits in real-time.</p>
+
+                <textarea id="adCopyInput" class="flex-1 w-full bg-slate-800 border border-slate-700 rounded-lg p-4 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-none font-mono text-sm leading-relaxed" placeholder="Start typing your ad copy here..."></textarea>
+                
+                <div class="mt-4 flex justify-between text-slate-400 text-xs font-mono">
+                    <span id="totalChars">0 chars</span>
+                    <span id="totalWords">0 words</span>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-80 bg-slate-950 p-6 overflow-y-auto">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-6">Platform Limits</h3>
+
+                <!-- Limit Items -->
+                <div class="space-y-6">
+                    
+                    <!-- FB Headline -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">Facebook Headline</span>
+                            <span id="limit-fb" class="text-slate-500">0/25</span>
+                        </div>
+                        <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="bar-fb" class="h-full w-0 bg-indigo-500 transition-all"></div>
+                        </div>
+                    </div>
+
+                    <!-- Google Headline -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">Google Ads Headline</span>
+                            <span id="limit-google" class="text-slate-500">0/30</span>
+                        </div>
+                        <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="bar-google" class="h-full w-0 bg-indigo-500 transition-all"></div>
+                        </div>
+                    </div>
+
+                    <!-- IG Caption (Truncation) -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">IG Caption (Before 'More')</span>
+                            <span id="limit-ig" class="text-slate-500">0/125</span>
+                        </div>
+                        <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="bar-ig" class="h-full w-0 bg-indigo-500 transition-all"></div>
+                        </div>
+                    </div>
+
+                     <!-- LinkedIn -->
+                     <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">LinkedIn Post</span>
+                            <span id="limit-li" class="text-slate-500">0/3000</span>
+                        </div>
+                        <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="bar-li" class="h-full w-0 bg-indigo-500 transition-all"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-800">
+                        <button onclick="copyAdText()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-white rounded text-xs font-medium border border-slate-700 transition-all">
+                            Copy to Clipboard
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TOOL: MEDIA PLANNER -->
+        <section id="view-mediaplan" class="tool-view hidden h-full flex flex-col lg:flex-row">
+            
+            <!-- Strategy Sidebar -->
+            <div class="w-full lg:w-80 bg-slate-900 border-r border-slate-800 flex flex-col p-6 overflow-y-auto shrink-0 order-last lg:order-last">
+                <h2 class="text-lg font-semibold text-white mb-2">Campaign Strategy</h2>
+                <div class="text-xs text-slate-400 space-y-6">
+                    
+                    <div>
+                        <h3 class="font-bold text-white mb-1">1. Meta Structure</h3>
+                        <p class="leading-relaxed">Broad targeting. No slicing. Use Advantage+ for dynamic budget allocation. Optimize for Purchase Value. Exclude 30-day purchasers.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-white mb-1">2. Guardrails</h3>
+                        <ul class="list-disc pl-3 space-y-1">
+                            <li>Evaluate after 7 days</li>
+                            <li>CTR < 0.6% = Weak Hook</li>
+                            <li>CPA > 2x Target = Offer Issue</li>
+                            <li>Creative first, targeting second.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-white mb-1">3. Landing Page</h3>
+                        <p class="leading-relaxed">Load speed < 2s. Headline mirrors ad. Social proof above fold. Clear CTA.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-white mb-1">4. Measurement</h3>
+                        <p class="leading-relaxed">Attribution: 7-day click / 1-day view. Focus on incrementality.</p>
+                    </div>
+
+                    <!-- New Suggested Metrics Table -->
+                    <div>
+                        <h3 class="font-bold text-white mb-2">🎁 Suggested Metrics (Editable)</h3>
+                        <div class="overflow-hidden rounded border border-slate-700">
+                            <table class="w-full text-left text-[10px]">
+                                <thead class="bg-slate-800 text-slate-400">
+                                    <tr>
+                                        <th class="p-2">Banner</th>
+                                        <th class="p-2">CTR</th>
+                                        <th class="p-2">CPC</th>
+                                        <th class="p-2">CR</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800 bg-slate-900/50 text-slate-300">
+                                    <tr>
+                                        <td class="p-2" contenteditable="true">Cosmos</td>
+                                        <td class="p-2" contenteditable="true">1.5-2.5%</td>
+                                        <td class="p-2" contenteditable="true">€0.15-0.20</td>
+                                        <td class="p-2" contenteditable="true">1.0-1.4%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2" contenteditable="true">JD</td>
+                                        <td class="p-2" contenteditable="true">1.4-2.0%</td>
+                                        <td class="p-2" contenteditable="true">€0.15-0.25</td>
+                                        <td class="p-2" contenteditable="true">0.8-1.2%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2" contenteditable="true">Retailer 3</td>
+                                        <td class="p-2" contenteditable="true">-</td>
+                                        <td class="p-2" contenteditable="true">-</td>
+                                        <td class="p-2" contenteditable="true">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2" contenteditable="true">Retailer 4</td>
+                                        <td class="p-2" contenteditable="true">-</td>
+                                        <td class="p-2" contenteditable="true">-</td>
+                                        <td class="p-2" contenteditable="true">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2" contenteditable="true">Retailer 5</td>
+                                        <td class="p-2" contenteditable="true">-</td>
+                                        <td class="p-2" contenteditable="true">-</td>
+                                        <td class="p-2" contenteditable="true">-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Main Planner Table -->
+            <div class="flex-1 bg-slate-950 flex flex-col p-6 overflow-hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Media Planner</h2>
+                        <p class="text-xs text-slate-500">Inputs (Yellow) auto-calculate the plan.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded px-3 py-1">
+                            <span class="text-xs text-slate-400">AVG Order Value (€):</span>
+                            <input type="number" id="mp-aov" value="90" class="bg-transparent text-white w-16 text-right outline-none font-mono text-sm">
+                        </div>
+                        <button onclick="exportMediaPlan()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded text-xs font-medium flex items-center gap-2">
+                            <i data-lucide="download" class="w-3 h-3"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex-1 overflow-auto border border-slate-800 rounded-lg bg-slate-900/50">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-xs text-slate-400 border-b border-slate-800">
+                                <th class="p-3 font-medium">Platform</th>
+                                <th class="p-3 font-medium">Campaign</th>
+                                <th class="p-3 font-medium text-right text-yellow-500">Invest (€)</th>
+                                <th class="p-3 font-medium text-right text-yellow-500">CPM (€)</th>
+                                <th class="p-3 font-medium text-right text-yellow-500">CTR (%)</th>
+                                <th class="p-3 font-medium text-right text-yellow-500">CR (%)</th>
+                                <th class="p-3 font-medium text-right">Impr.</th>
+                                <th class="p-3 font-medium text-right">Clicks</th>
+                                <th class="p-3 font-medium text-right">CPC (€)</th>
+                                <th class="p-3 font-medium text-right">Orders</th>
+                                <th class="p-3 font-medium text-right">Sales (€)</th>
+                                <th class="p-3 font-medium text-right">ROAS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mp-table-body" class="text-sm divide-y divide-slate-800">
+                            <!-- Rows generated by JS -->
+                        </tbody>
+                        <tfoot class="bg-slate-900 font-bold border-t border-slate-700">
+                             <tr class="text-white text-xs">
+                                <td class="p-3" colspan="2">TOTAL</td>
+                                <td class="p-3 text-right" id="total-inv">-</td>
+                                <td class="p-3 text-right" colspan="3"></td>
+                                <td class="p-3 text-right" id="total-imp">-</td>
+                                <td class="p-3 text-right" id="total-clicks">-</td>
+                                <td class="p-3 text-right"></td>
+                                <td class="p-3 text-right" id="total-orders">-</td>
+                                <td class="p-3 text-right text-indigo-400" id="total-sales">-</td>
+                                <td class="p-3 text-right text-indigo-400" id="total-roas">-</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- GLOBAL INIT ---
+        if(window.lucide) lucide.createIcons();
+        
+        // Tab Switching
+        function switchTab(toolId) {
+            // Update Nav
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active', 'bg-zinc-900', 'border-r-3', 'border-white', 'text-white'));
+            
+            const clickedBtn = document.querySelector(`button[onclick="switchTab('${toolId}')"]`);
+            if(clickedBtn) {
+                // reset all style
+                document.querySelectorAll('.nav-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-zinc-900', 'border-r-3', 'text-white');
+                    b.style.borderRight = "none";
+                    b.classList.add('text-zinc-500');
+                });
+                // set active
+                clickedBtn.classList.remove('text-zinc-500');
+                clickedBtn.classList.add('active', 'bg-zinc-900', 'text-white');
+                clickedBtn.style.borderRight = "3px solid #ffffff";
+            }
+
+            // Update View
+            document.querySelectorAll('.tool-view').forEach(view => view.classList.add('hidden'));
+            document.getElementById(`view-${toolId}`).classList.remove('hidden');
+        }
+
+
+        // --- 1. RESIZER LOGIC ---
+        const resizer = {
+            canvas: document.getElementById('resizerCanvas'),
+            ctx: document.getElementById('resizerCanvas').getContext('2d'),
+            input: document.getElementById('resizerInput'),
+            w: document.getElementById('resizerW'),
+            h: document.getElementById('resizerH'),
+            bg: document.getElementById('resizerBg'),
+            bgHex: document.getElementById('resizerBgHex'),
+            btnDownload: document.getElementById('btn-download-resized'),
+            img: null,
+            mode: 'fit'
+        };
+
+        // Resizer Events
+        document.getElementById('resizerDropZone').addEventListener('click', () => resizer.input.click());
+        resizer.input.addEventListener('change', (e) => handleResizerFile(e.target.files[0]));
+        resizer.bg.addEventListener('input', (e) => { resizer.bgHex.value = e.target.value; renderResizer(); });
+        resizer.bgHex.addEventListener('input', (e) => { resizer.bg.value = e.target.value; renderResizer(); });
+        [resizer.w, resizer.h].forEach(el => el.addEventListener('input', renderResizer));
+
+        function handleResizerFile(file) {
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    resizer.img = img;
+                    document.getElementById('resizerEmpty').classList.add('hidden');
+                    resizer.canvas.classList.remove('hidden');
+                    resizer.btnDownload.disabled = false;
+                    renderResizer();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setResizerMode(m) {
+            resizer.mode = m;
+            const fitClass = 'p-2 rounded bg-indigo-600 text-white text-xs font-medium border border-indigo-500';
+            const inactiveClass = 'p-2 rounded bg-slate-800 text-slate-400 text-xs font-medium border border-slate-700';
+            
+            document.getElementById('btn-fit').className = m==='fit' ? fitClass : inactiveClass;
+            document.getElementById('btn-cover').className = m==='cover' ? fitClass : inactiveClass;
+            renderResizer();
+        }
+
+        function renderResizer() {
+            if(!resizer.img) return;
+            const targetW = parseInt(resizer.w.value) || 1080;
+            const targetH = parseInt(resizer.h.value) || 1080;
+            
+            resizer.canvas.width = targetW;
+            resizer.canvas.height = targetH;
+            
+            // Background
+            resizer.ctx.fillStyle = resizer.bg.value;
+            resizer.ctx.fillRect(0,0, targetW, targetH);
+
+            // Calc
+            const scaleX = targetW / resizer.img.width;
+            const scaleY = targetH / resizer.img.height;
+            const scale = resizer.mode === 'fit' ? Math.min(scaleX, scaleY) : Math.max(scaleX, scaleY);
+            
+            const dw = resizer.img.width * scale;
+            const dh = resizer.img.height * scale;
+            const x = (targetW - dw) / 2;
+            const y = (targetH - dh) / 2;
+
+            resizer.ctx.drawImage(resizer.img, x, y, dw, dh);
+        }
+
+        function downloadResized() {
+            const link = document.createElement('a');
+            link.download = `resized-${Date.now()}.png`;
+            link.href = resizer.canvas.toDataURL('image/png', 0.9);
+            link.click();
+        }
+
+
+        // --- 2. MOCKUP LOGIC ---
+        // Simplified for brevity, reusing the core swapping logic
+        const mockup = {
+            brand: document.getElementById('mockBrand'),
+            primary: document.getElementById('mockPrimary'),
+            headline: document.getElementById('mockHeadline'),
+            adImg: document.getElementById('mockAdImg'),
+            logoImg: document.getElementById('mockLogoImg'),
+            platform: 'facebook'
+        };
+
+        // Events
+        [mockup.brand, mockup.primary, mockup.headline].forEach(el => el.addEventListener('input', updateMockupText));
+        mockup.adImg.addEventListener('change', (e) => loadMockupImage(e.target.files[0], 'ad'));
+        mockup.logoImg.addEventListener('change', (e) => loadMockupImage(e.target.files[0], 'logo'));
+
+        function setPlatform(p) {
+            mockup.platform = p;
+            
+            // Highlight Button
+            ['facebook','instagram','linkedin','twitter'].forEach(name => {
+                const btn = document.getElementById(`plat-${name}`);
+                if(name === p) {
+                    btn.classList.add('border-indigo-500', 'ring-1', 'ring-indigo-500');
+                    btn.classList.remove('border-slate-700');
+                } else {
+                    btn.classList.remove('border-indigo-500', 'ring-1', 'ring-indigo-500');
+                    btn.classList.add('border-slate-700');
+                }
+            });
+
+            // Update CSS of card
+            const card = document.getElementById('preview-card');
+            const footer = document.getElementById('view-footer');
+            
+            // Reset base
+            card.className = "w-[400px] bg-white rounded-lg shadow-2xl overflow-hidden text-black transition-all";
+            footer.style.display = 'flex'; // Default
+
+            if(p === 'facebook') {
+                card.classList.add('font-facebook');
+            } else if (p === 'instagram') {
+                card.classList.add('font-instagram');
+                card.style.width = "375px";
+                // Simulating layout change slightly for demo
+            } else if (p === 'linkedin') {
+                card.classList.add('font-linkedin');
+            } else if (p === 'twitter') {
+                card.classList.add('font-twitter', 'bg-black', 'text-white');
+                card.classList.remove('bg-white', 'text-black');
+            }
+        }
+
+        function updateMockupText() {
+            document.getElementById('view-brand').innerText = mockup.brand.value;
+            document.getElementById('view-primary').innerText = mockup.primary.value;
+            document.getElementById('view-headline').innerText = mockup.headline.value;
+        }
+
+        function loadMockupImage(file, type) {
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if(type === 'ad') document.getElementById('view-ad-image').src = e.target.result;
+                if(type === 'logo') document.getElementById('view-logo').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function downloadMockup() {
+            const el = document.getElementById('preview-card');
+            html2canvas(el, { scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `ad-mockup-${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+
+
+        // --- 3. COMPRESSOR LOGIC ---
+        const comp = {
+            input: document.getElementById('compInput'),
+            dropZone: document.getElementById('compDropZone'),
+            controls: document.getElementById('compControls'),
+            range: document.getElementById('qualityRange'),
+            valDisplay: document.getElementById('qualityVal'),
+            origSize: document.getElementById('origSize'),
+            newSize: document.getElementById('newSize'),
+            preview: document.getElementById('compPreview'),
+            loading: document.getElementById('compLoading'),
+            bar: document.getElementById('savingsBar'),
+            txt: document.getElementById('savingsText'),
+            file: null,
+            resultBlob: null
+        };
+
+        comp.dropZone.addEventListener('click', () => comp.input.click());
+        comp.input.addEventListener('change', (e) => initCompressor(e.target.files[0]));
+        comp.range.addEventListener('input', (e) => {
+            comp.valDisplay.innerText = e.target.value + '%';
+        });
+        comp.range.addEventListener('change', () => runCompression()); // Only compress on release
+
+        function formatBytes(bytes, decimals = 2) {
+            if (!+bytes) return '0 Bytes';
+            const k = 1024;
+            const dm = decimals < 0 ? 0 : decimals;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+        }
+
+        function initCompressor(file) {
+            if(!file) return;
+            comp.file = file;
+            comp.origSize.innerText = formatBytes(file.size);
+            
+            // Show controls
+            comp.controls.classList.remove('opacity-50', 'pointer-events-none');
+            
+            // Run initial compression at 80%
+            comp.range.value = 80;
+            comp.valDisplay.innerText = "80%";
+            runCompression();
+        }
+
+        function runCompression() {
+            if(!comp.file) return;
+            
+            comp.loading.classList.remove('hidden');
+            const quality = parseInt(comp.range.value) / 100;
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    
+                    // Compress
+                    canvas.toBlob((blob) => {
+                        comp.resultBlob = blob;
+                        
+                        // Update UI
+                        const saved = ((comp.file.size - blob.size) / comp.file.size) * 100;
+                        comp.newSize.innerText = formatBytes(blob.size);
+                        comp.bar.style.width = Math.max(0, saved) + "%";
+                        comp.txt.innerText = saved > 0 ? `${saved.toFixed(1)}% Smaller` : "No savings (try lower quality)";
+                        
+                        // Update Preview Source
+                        const url = URL.createObjectURL(blob);
+                        comp.preview.src = url;
+                        comp.preview.style.opacity = 1;
+                        comp.loading.classList.add('hidden');
+                        
+                    }, 'image/jpeg', quality);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(comp.file);
+        }
+
+        function downloadCompressed() {
+            if(!comp.resultBlob) return;
+            const link = document.createElement('a');
+            link.download = `compressed-${Date.now()}.jpg`;
+            link.href = URL.createObjectURL(comp.resultBlob);
+            link.click();
+        }
+
+        // --- 4. SAFE ZONE LOGIC ---
+        const sz = {
+            input: document.getElementById('szInput'),
+            dropZone: document.getElementById('szDropZone'),
+            preview: document.getElementById('szPreview'),
+            placeholder: document.getElementById('szPlaceholder'),
+            activeOverlay: null
+        };
+
+        sz.dropZone.addEventListener('click', () => sz.input.click());
+        sz.input.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if(!file) return;
+            const url = URL.createObjectURL(file);
+            sz.preview.src = url;
+            sz.preview.classList.remove('hidden');
+            sz.placeholder.classList.add('hidden');
+        });
+
+        function setSafeZone(platform) {
+            // Reset styles
+            ['tiktok','reels','shorts'].forEach(p => {
+                const btn = document.getElementById(`btn-sz-${p}`);
+                const ov = document.getElementById(`overlay-${p}`);
+                
+                // Reset Btn
+                btn.className = "p-2 rounded bg-slate-800 text-slate-400 text-xs font-medium border border-slate-700";
+                
+                // Hide Overlay
+                ov.classList.add('hidden');
+            });
+
+            // Activate
+            const activeBtn = document.getElementById(`btn-sz-${platform}`);
+            activeBtn.className = "p-2 rounded bg-indigo-600 text-white text-xs font-medium border border-indigo-500";
+            document.getElementById(`overlay-${platform}`).classList.remove('hidden');
+        }
+
+        // --- 5. AD COPY LOGIC ---
+        const copyInput = document.getElementById('adCopyInput');
+        copyInput.addEventListener('input', updateCopyStats);
+
+        function updateCopyStats() {
+            const text = copyInput.value;
+            const len = text.length;
+            const words = text.trim().split(/\s+/).length;
+            
+            document.getElementById('totalChars').innerText = `${len} chars`;
+            document.getElementById('totalWords').innerText = `${text.trim() === '' ? 0 : words} words`;
+
+            // Limits
+            const limits = {
+                fb: 25,
+                google: 30,
+                ig: 125,
+                li: 3000
+            };
+
+            updateBar('fb', len, limits.fb);
+            updateBar('google', len, limits.google);
+            updateBar('ig', len, limits.ig);
+            updateBar('li', len, limits.li);
+        }
+
+        function updateBar(id, current, max) {
+            const el = document.getElementById(`bar-${id}`);
+            const txt = document.getElementById(`limit-${id}`);
+            const pct = Math.min((current / max) * 100, 100);
+            
+            el.style.width = `${pct}%`;
+            txt.innerText = `${current}/${max}`;
+
+            // Colors
+            if(current > max) {
+                el.classList.add('bg-red-500');
+                el.classList.remove('bg-indigo-500', 'bg-yellow-500');
+            } else if (current > max * 0.9) {
+                el.classList.add('bg-yellow-500');
+                el.classList.remove('bg-indigo-500', 'bg-red-500');
+            } else {
+                el.classList.add('bg-indigo-500');
+                el.classList.remove('bg-red-500', 'bg-yellow-500');
+            }
+        }
+
+        function copyAdText() {
+            copyInput.select();
+            document.execCommand('copy');
+        }
+
+        // --- 6. MEDIA PLANNER LOGIC ---
+        
+        // Define Rows based on CSV
+        const mediaPlanData = [
+            { platform: "Social", campaign: "Meta Advantage+", invest: 1500, cpm: 1.5, ctr: 1.0, cr: 0.7 },
+            { platform: "Social", campaign: "Remarketing", invest: 600, cpm: 1.0, ctr: 1.0, cr: 0.7 },
+            { platform: "Social", campaign: "TikTok", invest: 0, cpm: 0.8, ctr: 0.9, cr: 0.5 },
+            { platform: "Google", campaign: "Search", invest: 0, cpm: 2.0, ctr: 2.5, cr: 1.2 },
+            { platform: "Google", campaign: "GDN", invest: 0, cpm: 0.5, ctr: 0.3, cr: 0.1 },
+            { platform: "Google", campaign: "Performance Max", invest: 900, cpm: 1.2, ctr: 1.5, cr: 0.9 },
+        ];
+
+        // Init Table
+        function initMediaPlan() {
+            const tbody = document.getElementById('mp-table-body');
+            tbody.innerHTML = ''; // Clear
+
+            mediaPlanData.forEach((row, index) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-800/50";
+                tr.innerHTML = `
+                    <td class="p-2 text-slate-300">${row.platform}</td>
+                    <td class="p-2 text-slate-300">${row.campaign}</td>
+                    <td class="p-1"><input type="number" class="table-input text-yellow-500" data-idx="${index}" data-field="invest" value="${row.invest}" oninput="calcMediaPlan()"></td>
+                    <td class="p-1"><input type="number" class="table-input text-yellow-500" data-idx="${index}" data-field="cpm" value="${row.cpm}" oninput="calcMediaPlan()"></td>
+                    <td class="p-1"><input type="number" class="table-input text-yellow-500" data-idx="${index}" data-field="ctr" value="${row.ctr}" oninput="calcMediaPlan()"></td>
+                    <td class="p-1"><input type="number" class="table-input text-yellow-500" data-idx="${index}" data-field="cr" value="${row.cr}" oninput="calcMediaPlan()"></td>
+                    
+                    <td class="p-2 read-only-cell" id="mp-imp-${index}">-</td>
+                    <td class="p-2 read-only-cell" id="mp-click-${index}">-</td>
+                    <td class="p-2 read-only-cell" id="mp-cpc-${index}">-</td>
+                    <td class="p-2 read-only-cell" id="mp-order-${index}">-</td>
+                    <td class="p-2 read-only-cell text-indigo-300" id="mp-sale-${index}">-</td>
+                    <td class="p-2 read-only-cell text-indigo-300" id="mp-roas-${index}">-</td>
+                `;
+                tbody.appendChild(tr);
+            });
+            calcMediaPlan(); // Initial calculation
+        }
+
+        // Main Calculation
+        function calcMediaPlan() {
+            const aov = parseFloat(document.getElementById('mp-aov').value) || 0;
+            
+            let tInv = 0, tImp = 0, tClicks = 0, tOrders = 0, tSales = 0;
+
+            mediaPlanData.forEach((row, i) => {
+                // Get current inputs from DOM (user might have edited)
+                const inputs = document.querySelectorAll(`input[data-idx="${i}"]`);
+                let invest = 0, cpm = 0, ctr = 0, cr = 0;
+                
+                inputs.forEach(inp => {
+                    const val = parseFloat(inp.value) || 0;
+                    if(inp.dataset.field === 'invest') invest = val;
+                    if(inp.dataset.field === 'cpm') cpm = val;
+                    if(inp.dataset.field === 'ctr') ctr = val;
+                    if(inp.dataset.field === 'cr') cr = val;
+                });
+
+                // Core Logic (Excel Formulas)
+                // 1. Impressions = (Invest / CPM) * 1000
+                const imps = cpm > 0 ? (invest / cpm) * 1000 : 0;
+                
+                // 2. Clicks = Imps * (CTR/100)
+                const clicks = imps * (ctr / 100);
+                
+                // 3. CPC = Invest / Clicks
+                const cpc = clicks > 0 ? invest / clicks : 0;
+                
+                // 4. Orders = Clicks * (CR/100)
+                const orders = clicks * (cr / 100);
+                
+                // 5. Sales = Orders * AOV
+                const sales = orders * aov;
+                
+                // 6. ROAS = Sales / Invest
+                const roas = invest > 0 ? sales / invest : 0;
+
+                // Update Row Display
+                document.getElementById(`mp-imp-${i}`).innerText = Math.round(imps).toLocaleString();
+                document.getElementById(`mp-click-${i}`).innerText = Math.round(clicks).toLocaleString();
+                document.getElementById(`mp-cpc-${i}`).innerText = cpc.toFixed(2);
+                document.getElementById(`mp-order-${i}`).innerText = orders.toFixed(1);
+                document.getElementById(`mp-sale-${i}`).innerText = Math.round(sales).toLocaleString();
+                document.getElementById(`mp-roas-${i}`).innerText = roas.toFixed(2);
+
+                // Aggregate
+                tInv += invest;
+                tImp += imps;
+                tClicks += clicks;
+                tOrders += orders;
+                tSales += sales;
+            });
+
+            // Update Totals
+            document.getElementById('total-inv').innerText = '€' + Math.round(tInv).toLocaleString();
+            document.getElementById('total-imp').innerText = Math.round(tImp).toLocaleString();
+            document.getElementById('total-clicks').innerText = Math.round(tClicks).toLocaleString();
+            document.getElementById('total-orders').innerText = Math.round(tOrders).toLocaleString();
+            document.getElementById('total-sales').innerText = '€' + Math.round(tSales).toLocaleString();
+            
+            const totalRoas = tInv > 0 ? tSales / tInv : 0;
+            document.getElementById('total-roas').innerText = totalRoas.toFixed(2);
+        }
+
+        document.getElementById('mp-aov').addEventListener('input', calcMediaPlan);
+
+        // Export Function
+        function exportMediaPlan() {
+            let csv = "Platform,Campaign,Investment,CPM,CTR,Impressions,Clicks,CPC,Orders,Sales,ROAS\n";
+            const aov = parseFloat(document.getElementById('mp-aov').value) || 0;
+
+            mediaPlanData.forEach((row, i) => {
+                // Fetch live values
+                const inputs = document.querySelectorAll(`input[data-idx="${i}"]`);
+                let inv=0, cpm=0, ctr=0, cr=0;
+                inputs.forEach(inp => {
+                   if(inp.dataset.field === 'invest') inv = parseFloat(inp.value) || 0;
+                   if(inp.dataset.field === 'cpm') cpm = parseFloat(inp.value) || 0;
+                   if(inp.dataset.field === 'ctr') ctr = parseFloat(inp.value) || 0;
+                   if(inp.dataset.field === 'cr') cr = parseFloat(inp.value) || 0;
+                });
+
+                const imps = cpm > 0 ? (inv / cpm) * 1000 : 0;
+                const clicks = imps * (ctr / 100);
+                const cpc = clicks > 0 ? inv / clicks : 0;
+                const orders = clicks * (cr / 100);
+                const sales = orders * aov;
+                const roas = inv > 0 ? sales / inv : 0;
+
+                csv += `${row.platform},${row.campaign},${inv},${cpm},${ctr}%,${Math.round(imps)},${Math.round(clicks)},${cpc.toFixed(2)},${orders.toFixed(1)},${Math.round(sales)},${roas.toFixed(2)}\n`;
+            });
+
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv);
+            link.download = `media_plan_${Date.now()}.csv`;
+            link.click();
+        }
+
+        // Init everything
+        initMediaPlan();
+        setSafeZone('tiktok');
+
+    </script>
+</body>
+</html>
